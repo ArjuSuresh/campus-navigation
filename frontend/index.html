@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Navigation - Sri Abhinava Vidyatirtha Block</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="home-screen">
+            <div class="header">
+                <h1>🎓 Campus Navigator</h1>
+                <p class="subtitle">Sri Abhinava Vidyatirtha Block</p>
+            </div>
+
+            <div class="welcome-card">
+                <div class="icon">📍</div>
+                <h2>Indoor AR Navigation</h2>
+                <p>Navigate through your campus with augmented reality guidance</p>
+            </div>
+
+            <div class="features">
+                <div class="feature-item">
+                    <span class="feature-icon">🗺️</span>
+                    <span>Real-time Pathfinding</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">📱</span>
+                    <span>QR Code Positioning</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🎯</span>
+                    <span>AR Directions</span>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="startNavigation()">
+                Start Navigation
+            </button>
+
+            <div class="instructions">
+                <h3>How it works:</h3>
+                <ol>
+                    <li>Scan QR code at your current location</li>
+                    <li>Select your destination</li>
+                    <li>Follow AR arrows to reach your destination</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startNavigation() {
+            window.location.href = 'navigate.html';
+        }
+    </script>
+</body>
+</html>

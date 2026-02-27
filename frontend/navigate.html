@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigate - Campus Navigator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Step 1: Scan Current Location -->
+        <div id="step-scan-location" class="step-container active">
+            <div class="step-header">
+                <h2>📍 Step 1: Scan Current Location</h2>
+                <p>Scan the QR code at your current location</p>
+            </div>
+
+            <div id="qr-reader" style="width: 100%; max-width: 500px; margin: 20px auto;"></div>
+
+            <div class="current-location" id="current-location-display" style="display: none;">
+                <div class="location-badge">
+                    <span class="badge-icon">✓</span>
+                    <div>
+                        <strong>Current Location:</strong>
+                        <p id="current-location-name"></p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-secondary" onclick="goHome()" style="margin-top: 20px;">
+                ← Back to Home
+            </button>
+        </div>
+
+        <!-- Step 2: Select Destination -->
+        <div id="step-select-destination" class="step-container">
+            <div class="step-header">
+                <h2>🎯 Step 2: Select Destination</h2>
+                <p>Where do you want to go?</p>
+            </div>
+
+            <div class="location-info">
+                <strong>From:</strong>
+                <p id="from-location"></p>
+            </div>
+
+            <div class="destination-selector">
+                <label for="destination-select">Choose Destination:</label>
+                <select id="destination-select" class="select-dropdown">
+                    <option value="">-- Select a location --</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-secondary" onclick="backToScan()">
+                    ← Change Location
+                </button>
+                <button class="btn-primary" onclick="calculatePath()">
+                    Start Navigation →
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Navigation -->
+        <div id="step-navigation" class="step-container">
+            <div class="step-header">
+                <h2>🧭 Navigation Active</h2>
+                <p id="navigation-status">Follow the directions</p>
+            </div>
+
+            <!-- AR/Direction Display -->
+            <div id="ar-container">
+                <canvas id="arrow-canvas"></canvas>
+            </div>
+
+            <!-- Direction Instructions -->
+            <div class="directions-panel">
+                <div class="direction-card">
+                    <div class="direction-icon" id="direction-icon">➡️</div>
+                    <div class="direction-text">
+                        <h3 id="direction-instruction">Loading...</h3>
+                        <p id="direction-distance"></p>
+                    </div>
+                </div>
+
+                <div class="path-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p id="progress-text">Step 0 of 0</p>
+                </div>
+
+                <div class="next-steps">
+                    <h4>Upcoming:</h4>
+                    <ul id="upcoming-steps"></ul>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" onclick="nextStep()">
+                    Next Step →
+                </button>
+                <button class="btn-danger" onclick="stopNavigation()">
+                    Stop Navigation
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>Calculating optimal path...</p>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
