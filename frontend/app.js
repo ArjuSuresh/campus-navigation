@@ -3,7 +3,7 @@
 // with your actual Render URL, e.g. 'https://your-app-name.onrender.com/api'
 const API_URL = window.location.hostname === 'localhost' 
     ? 'http://localhost:3000/api' 
-    : 'https://YOUR_RENDER_APP_NAME.onrender.com/api';
+    : 'https://campus-navigation-orsz.onrender.com/api';
 
 // Global state
 let currentLocation = null;
